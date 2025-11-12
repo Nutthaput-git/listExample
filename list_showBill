@@ -1,0 +1,24 @@
+menuList = []
+priceList = []
+
+def showBill():
+    print("---- My Food ----")
+    total = 0  # ตัวแปรเพื่อเก็บผลรวมทั้งหมด
+    for number in range(len(menuList)):
+        price = int(priceList[number])  # แปลงราคาจาก string เป็น float
+        total += price  # เพิ่มราคาของเมนูแต่ละรายการเข้าไปใน total
+        print(menuList[number], price)
+
+    print(f"Total: {total:.2f}")  # แสดงผลรวมทั้งหมด
+    print("---- Thank You ----")
+
+while True:
+    menuName = input("Plese Enter Menu :")
+    if(menuName.lower() == "exit"):
+        break
+    else:
+        menuPrice = input("Price :")
+        menuList.append(menuName)
+        priceList.append(menuPrice)
+
+showBill()
